@@ -1,0 +1,16 @@
+# Render Blueprint: deploys the FastAPI backend (free plan).
+# The frontend goes on Vercel (see README). After both are live, set HCRS_CORS to the Vercel URL.
+services:
+  - type: web
+    name: hcrs-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: HCRS_CORS
+        value: "*"
