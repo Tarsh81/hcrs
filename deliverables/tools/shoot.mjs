@@ -7,12 +7,13 @@ import { join } from 'node:path'
 
 const OUT = process.argv[2] ?? 'shots'
 const THEME = process.argv[3] ?? 'light'
-const BASE = 'http://localhost:5173'
+const BASE = process.env.HCRS_BASE ?? 'http://localhost:5173'
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 const PORT = 9333
 mkdirSync(OUT, { recursive: true })
 
-const SHOTS = [
+const ONLY = process.env.HCRS_ONLY?.split(',')
+const SHOTS_ALL = [
   { name: 'landing', path: '/', w: 1600, h: 1000 },
   { name: 'overview', path: '/app', w: 1600, h: 1000 },
   { name: 'alerts', path: '/app/alerts', w: 1600, h: 1000 },
@@ -28,6 +29,7 @@ const SHOTS = [
   { name: 'mobile-alerts', path: '/app/alerts', w: 390, h: 844, mobile: true },
 ]
 
+const SHOTS = ONLY ? SHOTS_ALL.filter(s => ONLY.includes(s.name)) : SHOTS_ALL
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 const chrome = spawn(CHROME, [
   '--headless=new', `--remote-debugging-port=${PORT}`, '--hide-scrollbars', '--disable-gpu',

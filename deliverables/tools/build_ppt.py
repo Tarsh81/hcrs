@@ -210,8 +210,10 @@ for sh in title_slide.shapes:
     if sh.has_text_frame:
         for p in sh.text_frame.paragraphs:
             for r in p.runs:
-                if r.text == 'Major Project':
-                    pass
+                if r.text == 'Arpit Dwivedi (ID to be confirmed)':
+                    r.text = 'Arpit Dwivedi (500120647)'
+                elif r.text == 'Project Mentor: To be confirmed':
+                    r.text = 'Project Mentor: Dr. Rochak Bajpai'
 title_slide.notes_slide.notes_text_frame.text = (
     'Introduce the team and the project in one line: HCRS scores human cyber risk from behaviour, '
     'then says what kind of threat it is and how much damage it could do.')
@@ -603,10 +605,10 @@ text(s, 8.95, 1.42, 3.7, 5.15, [
 ], size=14, space=7, margin=0)
 
 # 20 ---------- timeline ----------
-s = new_slide('12. Project Timeline', 'The synopsis plan held. Hosting is the last step and needs the team\'s own GitHub, Render and Vercel accounts.')
+s = new_slide('12. Project Timeline', 'The synopsis plan held. Every activity is complete, and the system is live at hcrs-tau.vercel.app.')
 steps = [('A', 'Requirements & scope', 'Week 1', True), ('B', 'Design & data planning', 'Week 2', True), ('C', 'Features & scoring', 'Weeks 3–4', True),
          ('D', 'ML, diagnosis & impact', 'Weeks 4–5', True), ('E', 'Dashboard & UI/UX', 'Weeks 5–6', True), ('F', 'Testing & evaluation', 'Week 7', True),
-         ('G', 'Report, PPT & hosting', 'Week 8', False)]
+         ('G', 'Report, PPT & hosting', 'Week 8', True)]
 for i, (k, t, wk, done) in enumerate(steps):
     x = 0.55 + i * 1.78
     c = GREEN if done else ORANGE
@@ -658,6 +660,7 @@ text(s, 0.55, 4.1, 12.25, 2.9, [
     {'t': 'The baseline guard nearly doubles the baseline signal on slow-insider days (94.7 vs 52.3).', 'bullet': True},
     {'t': 'Privacy is built in: pseudonyms, an audited reveal, metadata only, an employee self-view and a fairness check.', 'bullet': True},
     {'t': 'A high score is a reason to look, not proof of wrongdoing. Human review stays in charge.', 'i': True, 'c': BLUE},
+    {'t': [('Live: ', {'b': True}), ('hcrs-tau.vercel.app', {'c': BLUE}), ('    Code: ', {'b': True}), ('github.com/Tarsh81/hcrs', {'c': BLUE})]},
 ], size=17, space=9)
 
 # 23 ---------- references ----------
@@ -676,7 +679,7 @@ text(s, 0.55, 1.25, 12.25, 5.8, [{'t': [(f'[{i + 1}]  ', {'b': True, 'c': BLUE})
 # ---------- move "Thank you" to the end ----------
 sld_ids.remove(thank_you)
 sld_ids.append(thank_you)
-prs.slides[-1].notes_slide.notes_text_frame.text = 'Invite questions. Keep the live site open on the Scenario Lab for a demo.'
+prs.slides[-1].notes_slide.notes_text_frame.text = 'Invite questions. Keep the live site (https://hcrs-tau.vercel.app) open on the Scenario Lab for a demo; open it a minute early so the free API server wakes up.'
 
 prs.save(sys.argv[2])
 print('slides:', len(prs.slides))

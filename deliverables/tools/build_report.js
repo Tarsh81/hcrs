@@ -105,7 +105,7 @@ const Eq = t => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { befo
 const day = EV.day_level, med = day.at_medium, hi = day.at_high, usr = EV.user_level, um = usr.at_medium
 const bg = EV.baseline_guard, ws = EV.weight_search
 const pct = (x, k = 1) => (x * 100).toFixed(k) + '%'
-const TEAM = [['Tarshit Yadav', '500127198'], ['Manya Arora', '500122836'], ['Suhani Saini', '500125410'], ['Arpit Dwivedi', 'SAP ID to be added']]
+const TEAM = [['Tarshit Yadav', '500127198'], ['Manya Arora', '500122836'], ['Suhani Saini', '500125410'], ['Arpit Dwivedi', '500120647']]
 
 // ================= FRONT MATTER =================
 const logo = fs.readFileSync(path.join(WORK, 'syn_x', 'ppt', 'media', 'image1.jpg'))
@@ -118,13 +118,13 @@ const cover = [
   ...Gap(1),
   C('Submitted in partial fulfilment of the requirements for the award of the degree of', { run: { size: 24 } }),
   C('**BACHELOR OF TECHNOLOGY**', { run: { size: 26 } }),
-  C('in Computer Science and Engineering (Cyber Security and Forensics)', { run: { size: 24 } }),
+  C('in Computer Science and Engineering (Cybersecurity and Forensics)', { run: { size: 24 } }),
   ...Gap(1),
   C('**Submitted by**', { run: { size: 24 } }),
   ...TEAM.map(([n, id]) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 40 }, children: [new TextRun({ text: `${n}  (${id})`, size: 24 })] })),
   ...Gap(1),
   C('**Under the guidance of**', { run: { size: 24 } }),
-  C('Project Mentor: [Name, Designation]', { run: { size: 24 } }),
+  C('Project Mentor: Dr. Rochak Bajpai', { run: { size: 24 } }),
   ...Gap(2),
   C('**School of Computer Science**', { run: { size: 26 } }),
   C('UPES, Dehradun, Uttarakhand, India', { run: { size: 24 } }),
@@ -141,7 +141,7 @@ const sign = (left, right) => new Table({
 
 const declaration = [
   H1(null, 'Candidate\'s Declaration'),
-  P('We hereby certify that the project work entitled **“Human Cyber Risk Score (HCRS): An Explainable Behavioural Framework for Cybersecurity Risk Assessment”**, in partial fulfilment of the requirements for the award of the degree of Bachelor of Technology in Computer Science and Engineering (Cyber Security and Forensics), submitted to the School of Computer Science, UPES, Dehradun, is an authentic record of our work carried out during the academic year 2026–27 under the guidance of our project mentor.'),
+  P('We hereby certify that the project work entitled **“Human Cyber Risk Score (HCRS): An Explainable Behavioural Framework for Cybersecurity Risk Assessment”**, in partial fulfilment of the requirements for the award of the degree of Bachelor of Technology in Computer Science and Engineering (Cybersecurity and Forensics), submitted to the School of Computer Science, UPES, Dehradun, is an authentic record of our work carried out during the academic year 2026–27 under the guidance of our project mentor.'),
   P('The matter presented in this report has not been submitted by us for the award of any other degree of this or any other university. All data used in the project is simulated; no personal data of real individuals was collected or processed.'),
   ...Gap(2),
   ...TEAM.map(([n, id]) => P(`${n} (${id})          Signature: ____________________`, { align: AlignmentType.LEFT })),
@@ -153,13 +153,13 @@ const certificate = [
   H1(null, 'Certificate'),
   P('This is to certify that the above statement made by the candidates is correct to the best of my knowledge, and that the project entitled **“Human Cyber Risk Score (HCRS)”** has been carried out by Tarshit Yadav, Manya Arora, Suhani Saini and Arpit Dwivedi under my supervision.'),
   ...Gap(4),
-  sign(['____________________', '**Project Mentor**', '[Name, Designation]', 'School of Computer Science, UPES'],
+  sign(['____________________', '**Project Mentor**', 'Dr. Rochak Bajpai', 'School of Computer Science, UPES'],
        ['____________________', '**Head of Department**', '[Name]', 'School of Computer Science, UPES']),
 ]
 
 const ack = [
   H1(null, 'Acknowledgement'),
-  P('We would like to thank our project mentor for their guidance, encouragement and timely feedback at every stage of this project. Their questions about explainability and privacy shaped many of the design decisions described in this report.'),
+  P('We would like to thank our project mentor, Dr. Rochak Bajpai, for the guidance, encouragement and timely feedback at every stage of this project. Their questions about explainability and privacy shaped many of the design decisions described in this report.'),
   P('We are grateful to the Head of Department and the faculty of the School of Computer Science, UPES, for providing the opportunity, facilities and academic environment to carry out this work, and to the project review panel for their suggestions during the synopsis presentation.'),
   P('We also thank the open-source communities behind Python, FastAPI, scikit-learn, React and the other libraries listed in this report. Finally, we thank our families and friends for their constant support.'),
   ...Gap(2),
@@ -382,13 +382,22 @@ const ch5 = [
   P('The backend is a FastAPI application (about 1,800 lines of Python). On start-up the engine generates the organisation, extracts features, fits the model and computes all scores, then serves requests from memory. Simulation requests clone the affected user\'s events, inject the scenario at the chosen intensity, and recompute the pipeline; a reset restores the original state. Analyst verdicts and identity reveals are written to SQLite. Configuration (seed, CORS origins) comes from environment variables so the same code runs locally and on Render.'),
   H2('5.11 Frontend Implementation'),
   P('The frontend is a React 19 single-page application written in TypeScript (about 3,600 lines) and built with Vite. Tailwind CSS v4 provides styling with custom design tokens for the light and dark themes; Framer Motion provides transitions; Recharts draws trend and evaluation charts; react-force-graph renders the blast-radius graph. Routes are lazy-loaded so the first page loads quickly. Each page fetches from the API through a small typed client, and a data-version context refreshes all views after a simulation or reset.'),
-  P('Notable components include a searchable, grouped picker with keyboard navigation; a segmented control; a toast system with undo; the risk-ring chart; a hover list on the risk matrix that opens at the pointer; and an interactive force graph with padded hit areas, click-to-centre and Ctrl/⌘ + scroll zoom. Figures 5.1 to 5.6 show the main screens.'),
+  P('Notable components include a searchable, grouped picker with keyboard navigation; a segmented control; a toast system with undo; the risk-ring chart; a hover list on the risk matrix that opens at the pointer; and an interactive force graph with padded hit areas, click-to-centre and Ctrl/⌘ + scroll zoom. Figures 5.1 to 5.10 show the main screens.'),
+  ...Fig(5, path.join(SHOT, 'light', 'landing.jpg'), 'Landing page: the three questions HCRS answers, with a link to the dashboard and the live Scenario Lab', 6.2),
   ...Fig(5, path.join(SHOT, 'light', 'overview.jpg'), 'Overview dashboard: organisation health, threat types, risk trend and top priorities', 6.2),
+  P('Every screen has a light and a dark theme. The theme follows the device setting by default and can be switched from the header; the choice is remembered on the device (Figure 5.3).'),
+  ...Fig(5, path.join(SHOT, 'extra', 'themes.jpg'), 'The same Overview screen in the light theme (left) and the dark theme (right)', 6.3),
   ...Fig(5, path.join(SHOT, 'light', 'investigation.jpg'), 'Investigation page: score breakdown, diagnosis, 30-day history and damage potential', 6.2),
+  ...Fig(5, path.join(SHOT, 'light', 'evidence.jpg'), 'Evidence tab of the investigation page: the rules that fired, with points and the events behind each one', 6.2),
   ...Fig(5, path.join(SHOT, 'light', 'alerts.jpg'), 'Alert queue sorted by priority, with filters and one page per alert', 6.2),
   ...Fig(5, path.join(SHOT, 'light', 'matrix.jpg'), 'Risk × damage matrix: every employee as one dot, coloured by threat type', 6.2),
   ...Fig(5, path.join(SHOT, 'dark', 'blast.jpg'), 'Blast-radius graph (dark theme): systems and colleagues reachable from the selected account', 6.2),
   ...Fig(5, path.join(SHOT, 'light', 'lab.jpg'), 'Scenario Lab: choose a scenario, a target and an intensity, then run it live', 6.2),
+  P('On phones the side bar becomes a bottom tab bar and tables become cards, so analysts can triage alerts away from a desk (Figure 5.10).'),
+  ...Fig(5, path.join(SHOT, 'extra', 'mobile3.jpg'), 'Phone layout: Overview in the light and dark themes, and the Alerts queue', 6.0),
+  H2('5.12 Deployment'),
+  P('The system is hosted on free cloud tiers. The FastAPI backend runs on Render from the `render.yaml` blueprint, and the React app is built and served by Vercel from the `frontend` folder, with `VITE_API_URL` pointing it at the backend. Both redeploy automatically when the GitHub repository is updated. The live addresses are listed in Appendix B. Figure 5.11 shows the hosted site.'),
+  ...Fig(5, path.join(SHOT, 'extra', 'live.jpg'), 'The live deployment at https://hcrs-tau.vercel.app', 6.2),
 ]
 
 // ================= CHAPTER 6 =================
@@ -436,7 +445,10 @@ const ch6 = [
   H2('6.8 Organisation Trend'),
   ...Fig(6, path.join(FIG, 'daily.png'), 'Average score and number of High-risk employees over the 30 simulated days', 6.0),
   P('Scores are near zero in the first days while baselines form, then rise as injected scenarios begin. The number of High-risk employees grows towards the end of the window as the slow insiders escalate, matching the scenario design.'),
-  H2('6.9 Discussion'),
+  H2('6.9 Evaluation in the Application'),
+  P('All the results in this chapter are computed by the backend evaluation module and shown on the Evaluation page of the application (Figure 6.5), so examiners can check them on the live site.'),
+  ...Fig(6, path.join(SHOT, 'light', 'evaluation.jpg'), 'Evaluation page: headline metrics, ablation study, detection by threat type and fairness', 6.2),
+  H2('6.10 Discussion'),
   P('The results show that the hybrid design works as intended on data with known ground truth: rules provide precision and explanations, the baseline adds personal context, and the anomaly model catches combinations that no single rule covers. The numbers should not be read as real-world accuracy. The simulated organisation was designed by the same team that designed the rules, so real deployments would see more varied behaviour and lower scores. Chapter 8 lists how this would be validated.'),
 ]
 
@@ -451,13 +463,16 @@ const ch7 = [
     '**Transparency to employees:** the Employee View shows each person their own score, its reasons and how to lower it, in coaching language.',
     '**Fairness checked:** false-alarm rates are compared across shifts and departments on every run.',
     '**Audit trail:** identity reveals and analyst verdicts are logged with time and reason.']),
+  P('Figures 7.1 and 7.2 show how these principles appear in the application.'),
+  ...Fig(7, path.join(SHOT, 'light', 'employee.jpg'), 'Employee View: each person sees their own score, its reasons and coaching on how to lower it', 6.2),
+  ...Fig(7, path.join(SHOT, 'light', 'privacy.jpg'), 'Privacy page: what is collected, what is never collected, and how identities are protected', 6.2),
   H2('7.2 Digital Personal Data Protection Act, 2023'),
   ...Tbl(7, 'Mapping of DPDP Act principles to HCRS', ['Principle', 'How HCRS addresses it'], [
     ['Purpose limitation', 'Data is used only to assess security risk.'],
     ['Lawful processing / legitimate use', 'Employment-related security processing, with notice to employees.'],
     ['Data minimisation', 'Only 25 daily behavioural counts are kept, not content.'],
     ['Accuracy and transparency', 'Every score is explained; employees can see their own score and reasons.'],
-    ['Security safeguards', 'Pseudonyms, audited identity reveal, restricted CORS in deployment.'],
+    ['Security safeguards', 'Pseudonyms, audited identity reveal; the API can be limited to the web app address (HCRS_CORS).'],
     ['Storage limitation', 'Analysis uses a rolling 30-day window.'],
   ], [3200, CW - 3200]),
   P('This prototype processes only simulated data. A real deployment would additionally need a legal review, a Data Protection Impact Assessment, an employee notice, role-based access control and a defined retention period.'),
@@ -470,7 +485,7 @@ const ch8 = [
   H1(8, 'Conclusion and Future Scope'),
   H2('8.1 Conclusion'),
   P('This project designed, built and evaluated the Human Cyber Risk Score, an explainable behavioural risk-scoring system that answers three questions an analyst needs answered: *how risky is this person, what kind of threat does it look like, and how much damage could it cause?* The hybrid score combines transparent rules, a personal baseline protected by a baseline guard, and an Isolation Forest. The threat-type diagnosis and the blast-radius model turn the score into a prioritised, actionable alert with a recommended response.'),
-  P(`On a simulated organisation with known ground truth, HCRS reaches a PR-AUC of ${day.pr_auc} with ${med.fp} false alarms in ${(med.fp + med.tn).toLocaleString('en-IN')} normal days, diagnoses every flagged threat user correctly, keeps a benign traveller in the Low band and nearly doubles the baseline signal on slow-insider days through the guard. The full-stack implementation — a FastAPI backend with 24 passing tests and a responsive React dashboard with a live Scenario Lab — shows that explainability, prioritisation and privacy can be delivered together in a usable product.`),
+  P(`On a simulated organisation with known ground truth, HCRS reaches a PR-AUC of ${day.pr_auc} with ${med.fp} false alarms in ${(med.fp + med.tn).toLocaleString('en-IN')} normal days, diagnoses every flagged threat user correctly, keeps a benign traveller in the Low band and nearly doubles the baseline signal on slow-insider days through the guard. The full-stack implementation — a FastAPI backend with 24 passing tests and a responsive React dashboard with a live Scenario Lab, deployed at https://hcrs-tau.vercel.app with source code at https://github.com/Tarsh81/hcrs — shows that explainability, prioritisation and privacy can be delivered together in a usable product.`),
   H2('8.2 Limitations'),
   ...Bul(['Evaluation uses a simulated organisation, so results show that the method behaves as designed, not its real-world accuracy.',
     'Rule points and archetype weights are expert settings rather than learned parameters.',
@@ -526,6 +541,13 @@ const appB = [
     'Backend: in `backend/`, run `pip install -r requirements-dev.txt`, then `uvicorn app.main:app --port 8000`. Interactive API documentation is served at `/docs`.',
     'Frontend: in `frontend/`, run `npm install`, then `npm run dev` and open http://localhost:5173. The development server forwards `/api` to the backend.',
     'Tests: in `backend/`, run `python -m pytest -q`.']),
+  H3('Live deployment'),
+  ...Tbl('B', 'Hosted system', ['Component', 'Address'], [
+    ['Web application (Vercel)', 'https://hcrs-tau.vercel.app'],
+    ['API (Render)', 'https://hcrs-api-h4vw.onrender.com'],
+    ['API documentation', 'https://hcrs-api-h4vw.onrender.com/docs'],
+    ['Source code (GitHub)', 'https://github.com/Tarsh81/hcrs'],
+  ], [3000, CW - 3000]),
   H3('Deploy (free tiers)'),
   ...Num(['Push the `hcrs/` folder to a GitHub repository.',
     'Backend on Render: New → Blueprint → select the repository. Render reads `render.yaml` and starts the API with a health check on `/api/health`.',
